@@ -1,27 +1,27 @@
 # 🔬 Deep Research Agent
 
-An advanced AI-powered research assistant that performs comprehensive, multi-source research on any topic and generates detailed reports with professional formatting.
+An AI-powered research assistant that performs comprehensive web research, generates detailed reports, and delivers them via email. Built with Google's Gemini AI and OpenAI Agents framework.
 
 ## 🌟 Features
 
-- **🔍 Intelligent Web Search**: Multi-source web search with smart query analysis
-- **🤖 AI-Powered Synthesis**: Advanced AI synthesis using Google's Gemini model  
-- **📊 Comprehensive Reports**: Detailed markdown reports with proper formatting
-- **📧 Email Integration**: Automated email delivery of research reports
-- **🎨 Modern UI**: Beautiful Gradio interface with real-time progress tracking
-- **⚡ Async Processing**: Fast concurrent search and processing
-- **💾 Smart Caching**: Intelligent caching to avoid redundant API calls
-- **🔧 Configurable**: Extensive configuration options and environment setup
+- **🔍 Intelligent Web Search**: Multi-source web search using Serper API
+- **🤖 AI-Powered Analysis**: Advanced content synthesis using Google's Gemini model
+- **📊 Professional Reports**: Well-structured markdown reports with comprehensive analysis
+- **📧 Email Integration**: Automated HTML email delivery of research reports
+- **🎨 Modern UI**: Clean Gradio interface with real-time progress updates
+- **⚡ Async Processing**: Concurrent search execution for faster results
+- **❓ Query Clarification**: AI agent asks clarifying questions for better context
+- **🔧 Modular Architecture**: Easy to extend and customize
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Python 3.8 or higher
-- API keys for:
-  - Google Gemini API
-  - Serper (Google Search) API
-  - SendGrid (for email functionality)
+- **Python 3.8+**
+- **API Keys Required:**
+  - Google Gemini API (for AI processing)
+  - Serper API (for web search)
+  - Groq API (for query clarification)
 
 ### Installation
 
@@ -38,24 +38,21 @@ pip install -r Requirements.txt
 
 3. **Set up environment variables**
 
-Create a `.env` file in the project root:
+Copy the template and configure your API keys:
+```bash
+cp .env.template .env
+```
+
+Edit `.env` with your API keys:
 ```env
 # Required API Keys
 GEMINI_API_KEY=your_gemini_api_key_here
 SERPER_API_KEY=your_serper_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 
 # Optional API Keys
 SENDGRID_API_KEY=your_sendgrid_api_key_here
 OPENAI_API_KEY=your_openai_api_key_here
-GROQ_API_KEY=your_groq_api_key_here
-
-# Optional Configuration
-GRADIO_PORT=7860
-GRADIO_HOST=0.0.0.0
-GRADIO_SHARE=false
-MAX_SEARCH_RESULTS=6
-DEFAULT_SENDER_EMAIL=your_email@example.com
-DEFAULT_RECIPIENT_EMAIL=recipient@example.com
 ```
 
 4. **Run the application**
@@ -69,101 +66,138 @@ The application will launch in your browser at `http://localhost:7860`
 
 ```
 Deep-Research-Agent/
-├── deep_research.py          # Main Gradio application
+├── deep_research.py          # Main Gradio web interface
 ├── research_manager.py       # Core research orchestration
-├── search_agent.py          # Web search and summarization
+├── search_agent.py          # Web search and content summarization
 ├── planner_agent.py         # Search strategy planning
-├── writer_agent.py          # Report generation
-├── emailer_agent.py         # Email functionality
-├── config.py                # Configuration management
+├── writer_agent.py          # Report generation and formatting
+├── emailer_agent.py         # Email composition and delivery
+├── clarifier_agent.py       # Query clarification and enhancement
+├── launch.py                # Application launcher with validation
 ├── Requirements.txt         # Python dependencies
+├── .env.template           # Environment configuration template
 ├── README.md               # Project documentation
-├── .env                    # Environment variables (create this)
-└── __pycache__/           # Python cache files
+└── .env                    # Environment variables (create from template)
 ```
 
 ## 🔧 Configuration
 
 ### API Keys Setup
 
-#### 1. Google Gemini API
+#### 1. Google Gemini API (Required)
 - Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
 - Create a new API key
 - Add to `.env` as `GEMINI_API_KEY`
 
-#### 2. Serper API (Google Search)
+#### 2. Serper API (Required)
 - Visit [Serper.dev](https://serper.dev)
 - Sign up for a free account
 - Get your API key from the dashboard
 - Add to `.env` as `SERPER_API_KEY`
 
-#### 3. SendGrid API (Optional - for email)
+#### 3. Groq API (Required)
+- Visit [Groq Console](https://console.groq.com/keys)
+- Create an account and get an API key
+- Add to `.env` as `GROQ_API_KEY`
+
+#### 4. SendGrid API (Optional)
 - Visit [SendGrid](https://sendgrid.com)
 - Create an account and get an API key
 - Add to `.env` as `SENDGRID_API_KEY`
 
-### Customization Options
+### Using the Launcher
 
-You can customize the application behavior by modifying these environment variables:
+The project includes a launcher script that validates your setup:
 
-- `GRADIO_PORT`: Port for the web interface (default: 7860)
-- `GRADIO_HOST`: Host for the web interface (default: 0.0.0.0)
-- `GRADIO_SHARE`: Enable public sharing (default: false)
-- `MAX_SEARCH_RESULTS`: Number of search results to process (default: 6)
-- `CACHE_EXPIRY_HOURS`: Cache expiration time (default: 1)
+```bash
+python launch.py
+```
+
+This will:
+- ✅ Check Python version compatibility
+- ✅ Verify environment file exists
+- ✅ Validate required dependencies
+- ✅ Confirm API keys are configured
+- 🚀 Launch the application if everything is ready
 
 ## 📊 How It Works
 
-1. **Query Analysis**: The system analyzes your research query to determine if web search is needed
-2. **Search Planning**: AI agent creates a strategic plan for multiple targeted searches
-3. **Concurrent Searching**: Multiple searches are performed in parallel for efficiency
-4. **Content Synthesis**: AI synthesizes search results into coherent insights
-5. **Report Generation**: Professional markdown report is generated with proper formatting
-6. **Email Delivery**: Optional email delivery of the final report
+1. **Query Input**: User submits a research query through the Gradio interface
+2. **Clarification**: AI agent analyzes the query and asks clarifying questions if needed
+3. **Search Planning**: AI agent creates a strategic plan for multiple targeted searches
+4. **Concurrent Search**: Multiple web searches are performed in parallel using Serper API
+5. **Content Synthesis**: Gemini AI synthesizes search results into coherent insights
+6. **Report Generation**: Professional markdown report is generated with proper formatting
+7. **Email Delivery**: Optional HTML email delivery of the final report
 
 ## 🎯 Usage Examples
 
-### Research Queries That Work Well:
+### Effective Research Queries
 
-- **Current Events**: "Latest developments in renewable energy technology 2024"
-- **Market Analysis**: "Current trends in artificial intelligence investments"
-- **Scientific Research**: "Recent breakthroughs in quantum computing"
-- **Industry Reports**: "State of remote work in 2024"
-- **Technology Trends**: "Emerging trends in blockchain technology"
+**Technology & AI**
+```
+"Latest developments in AI safety research and alignment techniques"
+"Quantum computing breakthroughs and commercial applications"
+```
 
-### Sample Output:
+**Business & Markets**
+```
+"Electric vehicle market trends and major manufacturer strategies"
+"Remote work productivity tools comparison and adoption rates"
+```
 
-The system generates comprehensive reports with:
-- Executive summary
-- Detailed analysis sections
-- Key insights and findings
-- Statistical data and trends
-- Follow-up research suggestions
-- Professional markdown formatting
+**Science & Research**
+```
+"Recent clinical trials for Alzheimer's disease treatments"
+"Climate change impact on agricultural productivity"
+```
 
-## 🔍 Advanced Features
+**Current Events**
+```
+"Renewable energy policy changes and government incentives"
+"Cybersecurity threats in financial services and mitigation strategies"
+```
 
-### Smart Query Analysis
-The system automatically determines whether your query needs current web data or can be answered from existing knowledge.
+### Sample Output
 
-### Intelligent Caching
-Reduces API costs and improves performance by caching search results for similar queries.
+The system generates comprehensive reports including:
+- **Executive Summary** - Key findings and main conclusions
+- **Detailed Analysis** - Comprehensive exploration of findings
+- **Key Insights** - Critical takeaways and implications
+- **Professional Formatting** - Clean markdown with proper structure
+- **Email Delivery** - Optional HTML-formatted email delivery
 
-### Progress Tracking
-Real-time updates show the research progress through each stage of the process.
+## 🔍 Technical Details
 
-### Error Handling
-Robust error handling ensures the system continues working even if individual components fail.
+### AI Models Used
+
+- **Google Gemini 2.0 Flash**: Primary model for search summarization and report writing
+- **Groq GPT-OSS-120B**: Used for query clarification and question generation
+- **OpenAI Agents Framework**: Orchestrates multi-agent interactions
+
+### Search Strategy
+
+- **Multi-query Approach**: Generates 3 strategic search queries per research topic
+- **Concurrent Execution**: All searches run simultaneously for efficiency
+- **Intelligent Summarization**: AI synthesizes multiple sources into coherent insights
+- **Fallback Handling**: Graceful degradation if individual searches fail
+
+### Report Structure
+
+- **Structured Format**: Consistent sections and professional presentation
+- **Markdown Output**: Clean, readable formatting suitable for various uses
+- **Comprehensive Coverage**: Balances depth with readability
+- **Actionable Insights**: Focus on practical implications and recommendations
 
 ## 🛠️ Development
 
 ### Running in Development Mode
 
 ```bash
-# Install development dependencies
+# Install development dependencies (if available)
 pip install -r Requirements.txt
 
-# Run with debug logging
+# Run with debug output
 python deep_research.py
 ```
 
@@ -171,70 +205,80 @@ python deep_research.py
 
 The modular architecture makes it easy to extend:
 
-- **New Search Sources**: Modify `search_agent.py`
+- **New Search Sources**: Modify `search_agent.py` to add alternative search providers
 - **Different AI Models**: Update model configurations in agent files
-- **Custom Report Formats**: Extend `writer_agent.py`
-- **Additional Integrations**: Add new agent modules
+- **Custom Report Formats**: Extend `writer_agent.py` for different output formats
+- **Additional Integrations**: Add new agent modules following existing patterns
 
-## 📝 API Documentation
+### Code Structure
 
-### ResearchManager Class
-
-Main orchestrator for the research process.
-
-```python
-manager = ResearchManager()
-async for update in manager.run("your query"):
-    print(update)  # Progress updates and final report
-```
-
-### Configuration Management
-
-```python
-from config import api_config, app_config, check_configuration
-
-# Validate configuration
-if check_configuration():
-    # Start application
-    pass
-```
+Each agent follows a consistent pattern:
+- **Initialization**: Load environment variables and configure AI clients
+- **Core Functionality**: Implement the agent's primary task
+- **Error Handling**: Graceful failure handling and logging
+- **Integration**: Work seamlessly with the research manager
 
 ## 🐛 Troubleshooting
 
 ### Common Issues
 
-1. **API Key Errors**
-   - Ensure all required API keys are set in `.env`
-   - Check API key validity and quotas
+**API Key Errors**
+- Ensure all required API keys are set in `.env`
+- Check API key validity and account quotas
+- Verify correct API key format
 
-2. **Search Failures** 
-   - Verify Serper API key and quota
-   - Check internet connectivity
+**Search Failures**
+- Confirm Serper API key and usage limits
+- Check internet connectivity
+- Review search query complexity
 
-3. **Report Generation Issues**
-   - Ensure Gemini API key is valid
-   - Check for API rate limits
+**Report Generation Issues**
+- Validate Gemini API key and permissions
+- Check for API rate limits or temporary outages
+- Ensure sufficient context in search results
 
-4. **UI Not Loading**
-   - Check if port 7860 is available
-   - Try a different port using `GRADIO_PORT` environment variable
+**UI Not Loading**
+- Verify port 7860 is available
+- Check firewall settings
+- Try running with different host/port settings
+
+**Import Errors**
+- Ensure all dependencies are installed: `pip install -r Requirements.txt`
+- Check Python version compatibility (3.8+)
+- Verify virtual environment activation
 
 ### Debug Mode
 
-Set logging level for detailed debugging:
-
+Enable detailed logging by modifying the agent files:
 ```python
 import logging
 logging.basicConfig(level=logging.DEBUG)
 ```
 
+### Validation
+
+Use the launcher for comprehensive validation:
+```bash
+python launch.py
+```
+
+This will identify and report any configuration or dependency issues.
+
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes following existing code patterns
+4. Test thoroughly with the launcher script
+5. Submit a pull request with a clear description
+
+### Development Guidelines
+
+- **Code Style**: Follow existing patterns and naming conventions
+- **Error Handling**: Implement proper exception handling and logging
+- **Documentation**: Add docstrings and comments for new functionality
+- **Testing**: Validate changes using the launcher script
+- **Dependencies**: Update `Requirements.txt` for new dependencies
 
 ## 📄 License
 
@@ -242,18 +286,23 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 🙏 Acknowledgments
 
-- Google Gemini for AI capabilities
-- Serper.dev for search API
-- Gradio for the web interface
-- OpenAI Agents framework
+- **Google Gemini** - Advanced AI capabilities for content synthesis
+- **Serper.dev** - Reliable web search API
+- **Groq** - Fast AI inference for query processing
+- **Gradio** - Excellent web interface framework
+- **OpenAI Agents** - Agent orchestration framework
+- **SendGrid** - Email delivery service
 
 ## 📞 Support
 
 For support and questions:
 - Create an issue on GitHub
-- Check the troubleshooting section
+- Check the troubleshooting section above
 - Review the configuration documentation
+- Validate your setup using `python launch.py`
 
 ---
 
 **Made with ❤️ by [Prince](https://github.com/prince210k)**
+
+*Transform any question into comprehensive, professional research in minutes.*

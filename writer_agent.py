@@ -57,6 +57,9 @@ class ReportData(BaseModel):
 
     follow_up_questions: list[str] = Field(description="Suggested topics to research further")
 
+    class Config:
+        extra = "forbid"
+
 
 writer_agent = Agent(
     name="WriterAgent",
